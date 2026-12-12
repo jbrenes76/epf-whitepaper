@@ -13,6 +13,20 @@ This repository hosts the white paper and materials for the **Entropic Persisten
 
 👉 **Join the technical feedback thread:** [#1](https://github.com/jbrenes76/epf-whitepaper/discussions/1)
 
+## Proposed revision for review
+
+[Read the revised whitepaper](docs/EPF.md) · [Review the proposal](docs/proposal.md) · [Inspect the results](examples/results.csv)
+
+What should an agent do when it remembers sending a request but loses the receipt? The draft follows one station through an outage, defines an evidence standard for each layer and evaluates two small models. The PDF, DOCX and citation below describe the prior release.
+
+Reproduce from the repository root using Python 3.9+ with no third-party packages.
+
+```sh
+python3 examples/thermo_time.py
+python3 examples/recovery.py
+python3 -m unittest discover -s examples -v
+```
+
 ## Files
 
 - `EPF_whitepaper.pdf` — publication-ready PDF
