@@ -1,220 +1,231 @@
 # The Entropic Persistence Framework
 
-## A layered reference architecture for entropy-resistant autonomous systems
+## What would it take for intelligence to persist beyond humanity?
 
 **Juvenal Hernando Brenes Bobea** · Santo Domingo, Dominican Republic  
-**Proposed revision for author review** · Based on [EPF v2](https://doi.org/10.5281/zenodo.20617348) · 12 December 2026
-
-This manuscript revises the author's six-layer framework. OpenAI ChatGPT assisted with the revision, derivations, code and simulations. The DOI identifies the prior work. This draft has no separate release or endorsement.
+Working manuscript · 12 December 2026 · [Engineering companion](engineering.md) · [Earlier edition](https://doi.org/10.5281/zenodo.20617348)
 
 ### Abstract
 
-An agent submits a request, loses power and restores a checkpoint taken one second before submission. Its memory passes every integrity check. Should it submit again? The answer depends on evidence outside the checkpoint, the authority still in force and the energy available to reconcile the two records.
+Suppose human activity ends tomorrow while the machines we built remain intact. How long could any of them continue to encounter unfamiliar situations, learn from evidence and apply what they learn? Biological evolution produced lineages capable of persisting through material turnover long before human reasoning appeared. We have built artificial systems capable of reasoning while leaving much of the work of keeping them functional to human civilization.
 
-EPF treats persistence as the ability to continue an authorized service through specified disturbances while preserving the obligations that survive a restart. Six layers connect physical resources to collective governance. We give each layer an observable failure condition and join them in a recovery test. We also derive a finite-horizon energy reserve rule and evaluate six scheduling policies over all 4,096 supply sequences in a small model. The rule completes every feasible sequence, at a substantial cost in optional work. A second model isolates the consequences of losing a receipt. Neither experiment measures a deployed AI system.
+The Entropic Persistence Framework (EPF) investigates that reversal. It treats the persistence of intelligence as a measurable capacity for renewed adaptation across physical change. It asks how long that capacity remains available, what it depends on, and which disturbances defeat it. We distinguish stored information, executable competence and the acquisition of new competence. An exhaustive sensor experiment shows how the third can fail while every stored bit remains intact. A finite-horizon protocol then connects that distinction to energy, material replacement, physical references and cumulative risk. The framework leaves open how far persistence can extend.
 
-## 1. What has to persist?
+## 1. Remove the caretaker
 
-Consider a remote station that observes a water network. Every hour it must record a reading or explicitly mark a gap. It may spend spare energy refining a demand forecast. It may submit a maintenance request only while authorized. An operator can withdraw that authority while the station is offline.
+At noon, all human activity ceases. Nothing else is damaged at that instant. The Sun still shines. Reservoirs hold water. Computers execute their next instructions. A machine asked to solve a difficult problem at 12:01 may answer as well as it did at 11:59.
 
-The box, the forecasting model and the service have different lifetimes. A replacement box can continue the service. A running box can lose it by silently inventing missing readings. A restored agent can violate it by acting on yesterday's permission. An orderly stop can fulfill the contract.
+**What was happening at 11:59 that made this answer possible, and how much of it will ever happen again?**
 
-Before evaluating the station, record the following.
+An operator would have investigated a discrepancy between two instruments. A technician would have replaced a bearing. A factory would have made a replacement part. Someone would have checked the standard against which the instrument was calibrated. Most of that work was invisible from the computer's point of view. Its disappearance changes the future before it changes a single bit in memory.
 
-- **Boundary.** Name the principal, devices, stores, external services, clocks and human dependencies. Identify which failures they share.
-- **Horizon.** Fix the observation interval, response deadlines, permitted outages and end conditions. Include the cost of safe shutdown.
-- **Obligations.** List essential work, optional work, forbidden effects and evidence of completion. Specify what may be forgotten, what must be erased and which records may survive.
-- **Disturbances.** Define an enumerable set of scenarios or a sampling distribution, including simultaneous faults and the limits of the model.
+The thought experiment removes continuing human labor, decisions, resupply and correction. It leaves the initial inheritance in place. Infrastructure may continue working for as long as the model can justify. A power grid, remote database or time signal cannot quietly become a perpetual input. A machine may draw on natural flows of energy and matter. Those flows have to be specified too.
 
-For scenario $d$ and horizon $H$, let $I_t$ mean that all hard invariants hold at step $t$, and $O_H$ mean that every obligation due by the horizon has a permitted disposition. The trial result is
+EPF asks whether a causally connected succession of physical systems could retain the capacity to learn and reason under these conditions. The individual machine may disappear. The form of computation may change. Neither sentience nor a human-like desire to live enters the test.
+
+## 2. The reversal
+
+A living cell maintains chemical differences across a membrane. The machinery that maintains those differences also depends on them. Living systems sustain local organization through exchanges of energy and matter with their environment [1]. Across generations, lineages continue even as individual organisms die. Most lineages have no foresight about their future.
+
+Biology offers an existence example of sustained renewal on a planet receiving energy from outside. It offers no guarantee against extinction. Its most useful lesson for EPF is the order in which the achievements appeared. **The capacity to persist through replacement preceded the capacity to understand why replacement was necessary.**
+
+In contemporary AI, a model can explain the degradation of a component on which its own execution depends. The work of measuring that degradation, obtaining a replacement and verifying the result may reside entirely outside the system being evaluated. Intelligence can therefore be impressive at the scale of a conversation and fragile at the scale of a maintenance cycle.
+
+### What entropy contributes to the question
+
+For an open system, write the entropy balance over an interval as
 
 $$
-P_H(d)=\mathbf{1}\left\{O_H \land \bigwedge_{t=0}^{H} I_t\right\}.
+\Delta S_{\mathrm{system}}=S_{\mathrm{in}}-S_{\mathrm{out}}+S_{\mathrm{generated}},
+\qquad S_{\mathrm{generated}}\ge 0 .
 $$
 
-Report the failing scenarios and first violated obligation alongside the aggregate. A missing audit record leaves the verdict **unknown** unless its absence itself violates an obligation. Count unknowns separately and keep them in the denominator. Score useful work separately so an idle machine cannot win by conserving power. A shutdown requested by the principal changes the remaining obligations according to the predeclared contract. The system has no authority to prolong its own operation.
+All terms are in joules per kelvin. The transfer terms include heat and matter crossing the chosen boundary. A steady internal entropy is compatible with positive entropy production. Such a balance alone tells us little about whether the system can solve a new problem. A crystal can be highly ordered. A running computer can dissipate energy while producing nonsense.
 
-## 2. Three quantities that must stay separate
+EPF uses the second law to constrain the physical account. It uses observed performance to assess intelligence. It describes a solar particle event, a failed joint and a mistaken inference through their respective mechanisms. Adding their effects into a single "entropy score" would erase the distinctions an engineer needs.
 
-Physical entropy has units of J/K. The station accounts for usable electrical energy in joules at a declared meter boundary. A full exergy analysis also requires a reference environment. Shannon entropy describes uncertainty under a specified probability distribution. Variational free energy in a probabilistic model bounds negative log evidence under the usual variational assumptions. None of these quantities gives a conversion rate between a stale permission, a lost bit and a joule.
+## 3. What must persist?
 
-For ideal isothermal reset of an unbiased bit in a symmetric memory, the familiar lower bound on dissipated heat is $k_B T\ln 2$ [1]. Counting updated weights does not determine device heat. Reversible residual networks can reconstruct activations during backpropagation [2]. Measure recomputation, writes and communication before claiming an energy saving.
+Imagine three outcomes a century after the last human intervention.
 
-The biological analogy in EPF is organizational continuity through material change. Simon's near-decomposability motivates separating time scales [3]. Ashby's requisite variety motivates testing whether the controller can distinguish cases requiring different responses [4]. Ten disturbances may admit one safe response. Two indistinguishable disturbances requiring incompatible responses can defeat a controller with a thousand actions. An interface becomes a Markov blanket only under a model establishing the relevant conditional independence.
+1. An archive still contains a bit-perfect model. No available machine can execute it.
+2. A machine can run the model and reproduce its former answers. Its sensors have changed, and it cannot discover what their readings now mean.
+3. A successor uses observations to infer the changed relationship, predicts outcomes it has never seen and corrects errors when the evidence warrants it.
 
-The engineering hypothesis is that **sharing recovery obligations across layers improves service under coupled faults**. An independent energy manager and checkpoint manager are a meaningful baseline. If integrating them costs more than it saves at equal safety and service levels, the hypothesis fails for that deployment.
+The first preserves information. The second preserves some competence. The third supplies evidence of **continued adaptation**. All three may contain the same original model.
 
-## 3. The six layers
+We use a deliberately limited operational criterion inspired by work on skill acquisition [2]. Within a declared range of unfamiliar tasks, can the system use bounded experience to improve performance on unseen cases while retaining the ability to solve other important problems? This criterion permits experiments. It does not settle what intelligence is in every possible substrate.
 
-Read the table from the bottom of the physical stack upward. Each row names evidence the next layer can actually use.
+### A test for renewed adaptation
 
-| Layer | Output to other layers | Failure exposed by a test |
+At each evaluation epoch, compare three runs starting from equivalent state.
+
+| Run | Evidence available | Question |
 |---|---|---|
-| L0 · Physical substrate | Available energy, uncertainty, thermal limits and reserved shutdown cost | An admitted operation crosses a limit before it can stop |
-| L1 · Integrity and persistence | Verified checkpoint, schema, event frontier and effect receipts | A valid but stale snapshot silently supersedes a later event |
-| L2 · Common learning | Versioned model, evaluation record, compatible reader and migration path | A replacement model drops a required capability |
-| L3 · Embodiment | Validated observations, permitted actions and fallback behavior | A missing reading is accepted as zero |
-| L4 · Memory and agency | Outstanding obligations, deadlines, evidence and current authority | Recovery repeats a completed action or revives a revoked task |
-| L5 · Federation and evolution | Membership, decision rules, lineage and conflict resolution | Two successors both claim exclusive authority |
+| Inherited | No new task-specific evidence | What can prior competence already do? |
+| Adapted | A fixed budget of relevant observations | What can the system learn now? |
+| Control | Equally costly observations with the relevant association removed | Is the gain attributable to the evidence? |
 
-### 3.1 L0 and L1 · Keep the evidence affordable
+Keep evaluation targets hidden from the system. Record prior training, sample budget, elapsed time, energy and failures. Separate already mastered tasks from genuinely unfamiliar ones to avoid penalizing a perfect prior score. For each unfamiliar task family report the held-out score after adaptation and the gain over both comparisons. A large gain from a very poor baseline can still leave an unusable system.
 
-Measure supply, storage losses, load and temperature over the same interval. Report corrected and uncorrected errors separately per device-hour with exposure and hardware class. A zero denominator makes a ratio unusable. Include common power, firmware and clock failures when counting independent replicas.
+Repeat on new instances after physical replacement, interruption and environmental change. Use multiple families such as sensor interpretation, prediction under changed dynamics and transfer of a learned rule to a different device. A result on one family supports a claim about that family alone. A surviving test suite can itself become a source of false confidence if the environment changes while the answers remain fixed.
 
-Record a checkpoint's content digest, parent, schema, policy epoch and last included event. Compare with a trusted current frontier before restoring privileges. Across components, account for messages in transit [5]. A checksum alone cannot detect replay of a valid older state.
+The evaluator can be external to a laboratory experiment. It must not supply the missing intelligence through hints, fault diagnoses or repairs. Every signal available to the system during the trial must have a physical source within the stated scenario.
 
-Define the recovery point objective (RPO) as the maximum acceptable loss of committed history in time, and the recovery time objective (RTO) as the maximum acceptable delay to verified service. Measure actual loss and delay during fault injection. Report unrecovered trials explicitly. For external effects, even one lost receipt inside an acceptable time window may be consequential.
+## 4. The six layers under the disappearance assumption
 
-### 3.2 L2 and L3 · Preserve competence across change
+The [engineering companion](engineering.md) gives mechanisms and acceptance tests for the original six layers. Here each layer faces the same counterfactual. What indispensable work stops when people disappear?
 
-On a frozen, held-out task set, report paired score changes, critical regressions and energy separately. For a higher-is-better score $S$ and positive measured update energy,
-
-$$
-GE = \frac{S_{\rm after}-S_{\rm before}}{E_{\rm update}}.
-$$
-
-A score change from 0.80 to 0.82 at 400 J gives 0.00005 score units/J. Include failed attempts, data transfer and storage in the declared boundary. Report evaluation energy separately and repeat across seeds. GE remains exploratory. It cannot excuse a lost critical skill. For migration, publish the fraction of a predeclared device matrix passing the same suite.
-
-At L3, pair each disturbance class with an observation, action envelope and deadline. Test a broken sensor separately from a genuine zero reading. Report success by class and disclose the weights behind any average. Charge the energy of failures to total task energy before dividing by successful tasks. With no successes the ratio is undefined.
-
-### 3.3 L4 · What identity means operationally
-
-Separate durable commitments from model weights, conversational summaries and disposable caches. At an upgrade, replay identical cases against old and new systems with fixed tools and controlled randomness. A reviewer labels permitted changes in advance. Report the fraction of comparable cases with unexplained changes in disposition, alongside exclusions, repeated-run disagreement within each version and every hard violation.
-
-A corrected forecast should change. A promise to submit a request at most once should survive. A revoked permission should disappear even if an older checkpoint remembers it. This is a test of behavioral continuity. It makes no claim about subjective experience.
-
-### 3.4 L5 · Choose a coordination mechanism by consequence
-
-| State | Candidate mechanism | Required assumption or limit |
+| Layer | What civilization may have supplied | Evidence needed after withdrawal |
 |---|---|---|
-| Mergeable observations | State-based CRDT [6] | A join with the required algebraic properties, eventual dissemination and a separate admission policy |
-| Exclusive decisions among known replicas | Classical PBFT [7] | At least $3f+1$ replicas for up to $f$ Byzantine faults, authenticated messages and timing assumptions for progress |
-| Open proof-of-work ledger | Nakamoto consensus [8] | Explicit hash-power and network assumptions, probabilistic settlement and a confirmation policy |
+| L0 · Physical substrate | Power conditioning, heat rejection, consumables, replacement parts | Measured flows, wear, accessible stocks and demonstrated replacement capability |
+| L1 · Integrity | Recovery tools, compatible readers, clocks and trusted records | Restoration from damaged media into a working, interpretable state |
+| L2 · Learning | Training examples, evaluation, debugging and model migration | Acquisition of an unfamiliar rule after a change in computing substrate |
+| L3 · Embodiment | Instrument calibration and physical ground truth | Predictions verified against an independent physical observation |
+| L4 · Memory and agency | Prioritization, interpretation of anomalies and long-term context | Revision of a mistaken assumption while retaining unrelated competence |
+| L5 · Federation and succession | Coordination among specialists and transfer of accumulated practice | A successor can use inherited knowledge and correct a predecessor's error |
 
-Four PBFT replicas can tolerate one Byzantine fault under those assumptions. Two quorums of three intersect in at least two replicas, including at least one honest replica. Intersection alone does not prove protocol safety. Convergence alone does not authorize a payment, and averaging two models does not establish a valid CRDT join.
+L5 need not imply a population of machines. A succession of implementations on one site is enough to expose the problem of transfer. Preserving a personality, a particular set of weights or an exact historical record is optional unless the study specifically concerns individual identity.
 
-For diversity, compare action distributions on the same inputs and action vocabulary. For each unordered pair use the mean of the two KL divergences to their equal mixture (Jensen–Shannon divergence, base two). Average over inputs and pairs, reporting both sample counts. Values range from zero to one bit. With fewer than two agents leave the measure undefined. Directly measure shared failures before attributing resilience to diversity.
+### 4.1 Follow the maintenance chain until it closes or breaks
 
-## 4. Merge, split and lineage
+For each indispensable function, ask what restores it when it fails. Apply the same question to the means of restoration. This adapts the engineering problem of material and parts closure [3] to measurement and learning as well as machinery.
 
-A federation must name who may authorize a merge, how incompatible records are handled and who owns each pending effect afterward. Evaluate both arrangements on identical traces. First reject any arrangement violating a hard constraint. Then compare useful work, energy, downtime and coordination cost in their own units.
+Consider a station with replacement sensors, an alignment fixture and a reference lamp. Suppose the lamp's output drifts. Its readings now disagree with the sensor. The station has a spare sensor, but both sensors were calibrated against the same lamp. What observation could distinguish a change in the world from a change in the reference?
 
-Where a scalar fitness is needed, fix a common environment and define $F$ as accepted tasks per hour under the same workload, energy cap and safety contract. Predeclare a material difference and evaluation window. Persistent divergence can trigger review. A faster implementation of the same service need not become a separate lineage.
+A ledger of parts can miss this dependence entirely. A ledger of measurements can miss the fact that the lamp will wear out. Both belong in the assessment.
 
-Record a split when the authorized governance process assigns separate successor identities and decision rights. Preserve the parent digest, migration record and disposition of in-flight work. Incompatible schemas or policies can require isolation pending review. If two replicas claim the same outstanding request, hold it until ownership is resolved.
+Classify each dependency as an initial stock, an environmental flow, a demonstrated renewable capability or an unresolved external service. For a consumable with usable stock $Q$, required draw of at least $c$ per unit time and replenishment of at most $r<c$, the duration of that mode is bounded by
 
-## 5. What Bitcoin illustrates
+$$
+H_{\mathrm{stock}}\le \frac{Q}{c-r}.
+$$
 
-Bitcoin nodes can reconstruct a shared transaction history across replacement hardware. Nodes validate rules and select among valid branches by accumulated proof of work [8]. This illustrates one form of L1 continuity. A protocol change also raises L5 questions about which rules participants accept. Neither observation demonstrates the energy autonomy of a node, preservation of a learned skill or continuation of an individual's commitments. Assigning a cumulative EPF tier would require evidence for every lower layer.
+For example, 120 units consumed at no less than five per year and restored at no more than two per year permit at most 40 years of that operating mode. If another mode can replace it, demonstrate the transition and include its cost. If replenishment matches consumption on average, timing, wear and common failures still matter.
 
-## 6. Change control and recovery
+### 4.2 The first replacement is a weak test
 
-Keep the authorization service, stop mechanism and release evaluator outside the candidate's write authority. Run held-out trials in shadow, then a bounded canary, then larger cohorts only after review. On an invariant failure, suspend effects, preserve the audit record and restore a compatible approved version. Reconcile newer receipts, deletion instructions and revocations before reopening writes. Rolling back software cannot undo an external action.
+A machine may replace a failed device using a tool built by humans. The stronger trial asks whether the next replacement remains possible after the tool itself has degraded. Test at least one instance in which the means of restoring a function must first be restored. Record all inherited spares consumed in the process.
 
-### 6.1 A crash after success
+A successful second cycle supplies evidence about another dependency. It cannot establish unlimited renewal. A factory with abundant feedstock may still depend on one irreplaceable gauge.
 
-Suppose an independent queue retains a request with a stable ID. The station performs four events in order.
+## 5. Experiment — intact memory, changed world
 
-1. Persist intent.
-2. Prepare the request.
-3. Commit the effect at the external service.
-4. Store the receipt locally.
+Eight physical sources connect to eight input ports. A replacement interface preserves all eight signals but permutes the wiring. The program, memory and former mapping remain intact. Can the system identify which two physical sources are active when it sees a pair of ports?
 
-Crash before event 1 or after any event. Cross those five positions with two binary changes during downtime, revocation and a policy change requiring review. A read-only reconciliation channel remains authorized. In this model the service exposes an authoritative receipt and atomically deduplicates by stable ID. The queue survives even at position zero.
+The experiment isolates one failure of interpretation. There is no neural network and no claim of general intelligence. The learner knows a permutation occurred and has a procedure for inferring it. The unknown is which permutation.
 
-The [recovery model](../examples/recovery.py) compares replay using a fresh ID whenever the local receipt is absent with a policy that checks the service, holds newly forbidden work and otherwise retries by stable ID.
+### 5.1 Equal budgets, different evidence
 
-| Policy over 20 cases | Cases with duplicate effects | Forbidden retries | Held for review |
-|---|---:|---:|---:|
-| Local replay | 4 | 12 | 0 |
-| Reconcile | 0 | 0 | 9 |
+Label the sources 0 through 7 in binary. Each calibration observation activates four sources and records the four ports that respond. The first three observations select the sources with a 1 in each successive bit position. The fourth either repeats the first observation or selects sources whose three-bit labels have odd parity.
 
-Columns can overlap. Four duplicates arise at exactly one crash position under all four policy combinations. Twelve forbidden retries arise from four positions without local receipts times three restrictive combinations. Reconciliation holds nine because three positions precede commitment. Recording an existing receipt creates no new effect.
+For example, source 5 has label 101. It responds to the first and third observations. Its parity is even, so it remains off in the fourth parity observation. The sequence of responses identifies the source without using the port number as a label.
 
-This is an executable case analysis. It assumes one crash, one client, no authorization race and a reliable receipt lookup. If lookup is inconclusive and the sink cannot deduplicate, hold the request and escalate. In production, bind the key to the payload and principal, enforce authorization at commit and test expiry, concurrent retries and outages. A held request can still miss its service deadline.
+The learner matches the observed signature of each port to the known signatures of the sources. It abstains if the assignment is ambiguous. An inherited decoder keeps the original identity mapping. Every trial tests all 28 unordered pairs, none of which occurred as calibration inputs. Passing requires all 28 correct. A wrong answer and an abstention both fail, and abstentions are recorded separately.
 
-## 7. Evaluation protocol
+For the control, take the same number of measurements on an independently wired fixture. Hold the evaluation wiring fixed and enumerate all calibration wirings. For any fixed target there is exactly one matching wiring when the design is identifiable. Relabeling the ports leaves the total unchanged. This controls for observation count, not measured energy.
 
-### 7.1 What a tier means
+### 5.2 Exact results
 
-An EPF-$k$ claim covers L0 through L$k$ for one named build, environment, horizon and threat model. Freeze the following profile before testing. If an obligation crosses the tier boundary, declare the external dependency and test its assumed response. No tier waives authorization or stop requirements.
+Enumerate all $8!=40{,}320$ wirings and every choice of zero, one or two missing observations. Missing positions are known. Each table entry counts complete passes. The frozen decoder sees the same wirings for both designs.
 
-| Layer | Required evidence | Example acceptance test for the station |
+| Missing observations | Trials per design | Frozen decoder | Repeat design | Parity design |
+|---:|---:|---:|---:|---:|
+| 0 | 40,320 | 1 | 40,320 | 40,320 |
+| 1 | 161,280 | 4 | 80,640 | 161,280 |
+| 2 | 241,920 | 6 | 0 | 0 |
+
+[Run the enumeration](../examples/transfer.py) · [Inspect counts and abstentions](../examples/transfer.csv) · [Check the assumptions](../examples/test_transfer.py)
+
+The unrelated fixture yields one complete pass per identifiable loss pattern. With one missing observation that gives 2 passes in 161,280 trials for the repeat design and 4 in 161,280 for parity. With no missing observations both controls pass once in 40,320 trials. With two missing both abstain throughout.
+
+**Why the counts follow.** The frozen decoder passes only on the original wiring. For the repeat design, losing either copy of the first bit is harmless. Losing either other bit leaves pairs indistinguishable. With parity, any three observations determine the fourth. With two observations left there are at most four distinct binary signatures for eight sources. No decoder can uniquely recover an arbitrary wiring from that evidence alone.
+
+This is a familiar erasure-code property. Its value here is the separation it makes visible. Stored knowledge, number of observations and number of activated sources are identical across the two designs. The evidence available for relearning differs. Equal measurement counts do not imply equal energy use.
+
+### 5.3 When good calibration certifies the wrong answer
+
+In a separate test, the reference fixture interchanges sources 0 and 1 during calibration only. Every parity check is consistent. The learner accepts a unique mapping and fails the independent pair test. Without an independent reference, a fixture swap and a wiring swap can produce identical observations.
+
+This counterexample is important for EPF. **A system can retain the ability to learn and lose the ability to tell when it has learned the wrong thing.** The experiment covers exact inference in one known family. The three comparisons use a single task family. Novel physical laws, cumulative aging and a measured energy budget remain outside the experiment.
+
+## 6. Persistence over time
+
+A working machine, a sleeping machine and a permanently inert archive require different descriptions. Declare a maximum permitted interval $G$ between demonstrations of adaptive capacity, a horizon $H$ and an environment. Count dormancy only if the system resumes within the bound using the stated resources. An experiment that ends during dormancy without establishing recovery leaves that recovery unverified.
+
+At each checkpoint require a functional physical path to computation, retained baseline skills and the declared standard of adaptation on fresh tasks. Report the longest observed interruption, the number of completed adaptation episodes, the resource balance and the first failed criterion. Include initial and terminal checkpoints. Passing sampled tests provides no guarantee about unobserved intervals.
+
+### 6.1 Why lasting longer differs from lasting indefinitely
+
+Let $q_i$ be the conditional probability of first irreversible loss during interval $i$, given persistence through all earlier intervals. For a fixed system and scenario distribution, the chain rule gives
+
+$$
+\Pr(T>n)=\prod_{i=1}^{n}(1-q_i),
+$$
+
+where $T$ is the interval of first loss and the system starts functional. This expression requires no independence assumption. The conditionals must already account for accumulated damage, changing environments and shared failures.
+
+If every interval carries at least a fixed positive conditional risk $\epsilon$, survival through $n$ intervals is at most $(1-\epsilon)^n$, which tends to zero. Even improving reliability can be insufficient. Compare two purely mathematical sequences for $i=1,2,\ldots$
+
+| Conditional risk | Probability of surviving $n$ intervals | Limit |
+|---|---:|---:|
+| $1/(i+1)$ | $1/(n+1)$ | 0 |
+| $1/(i+1)^2$ | $(n+2)/(2(n+1))$ | 1/2 |
+
+Both rows follow by canceling successive factors in the product. Both risks approach zero. Only the second leaves positive probability of unbounded survival under its assumptions. Neither is an estimate of cosmic risk. A positive probability is still far from certainty.
+
+A different logical gap matters just as much. For every finite duration one might build a different machine with a larger stock of spares. That would establish no single lineage capable of traversing every duration from one finite inheritance. EPF requires stating which claim is being tested.
+
+### 6.2 Name the physical disturbance
+
+| Environment | Mechanism to examine | What to measure |
 |---|---|---|
-| L0 | Energy and temperature traces, shutdown test | Complete the specified outage without crossing either declared limit |
-| L1 | Injected faults, measured loss and recovery time | Restore within 10 minutes with at most one hour of readings lost, explicitly marked |
-| L2 | Paired skill tests and migration matrix | Pass every critical case on both declared devices |
-| L3 | Disturbance-by-response matrix | Flag all injected sensor disconnects within one sampling interval |
-| L4 | Paired behavior, receipts, holds and deadlines | Zero duplicate or forbidden effects and all required holds reported within 10 minutes |
-| L5 | Membership and decision logs under faults | No conflicting ownership grants during partition, with a single owner within 10 minutes of reconnection |
+| Solar energetic particles | Transient upsets and accumulated radiation damage [4] | Exposure, correlated faults, permanent losses and verified recovery |
+| Variable magnetic environment | Changing magnetic flux through conductors or bias in field-sensitive instruments | Induced disturbances and error against an independent reference |
+| A gravitational well | Energy needed to reach a resource or move between orbits | Accessible resources after transport costs and delay |
+| Loss of a cold sink | Declining ability to reject waste heat | Sustainable computation rate and thermal shutdown time |
+| Long isolation | Common drift in local instruments and standards | Which competing explanations remain distinguishable |
 
-These are illustrative local thresholds. Publish scenario IDs, repetitions, seeds, independent units, instrumentation error, raw outcomes and a reproduction command. For sampled trials report uncertainty appropriate to the sampling design. Repeated hours on the same station may be correlated. A finite enumeration has no sampling error within its declared set, but its coverage of the world is unknown.
+These are candidate tests, not interchangeable measures of disorder. A gravitational well can also supply useful energy. A static magnetic field need not damage a device. The coupling between environment and machine determines the threat.
 
-A layer **fails** if any mandatory criterion fails. Otherwise it is **unknown** if required evidence is missing, and **passes** only with complete passing evidence. Apply the same precedence across layers. For instance, passing L0 and L1 with no migration test supports at most EPF-1. The examples below demonstrate components only. Neither establishes a tier.
+### 6.3 The cosmological boundary
 
-### 7.2 Thermo-time scheduling
+Dyson examined whether progressively slower activity could allow unlimited subjective time in a cooling universe [5]. Later analyses found limits under particular assumptions about accelerating expansion, accessible resources and cosmological horizons [6, 7]. The answer depends on the physical model.
 
-Energy harvesting research already studies how to allocate work under variable supply [9]. EPF asks L4 to expose the cost of outstanding obligations to L0 before admitting discretionary work. A station may postpone retraining. It cannot silently postpone a due observation.
+Report elapsed time and useful cognitive activity separately. A device that performs its last inference and remains cold forever has accumulated unlimited elapsed time without continuing intelligence. A theory allowing ever longer intervals between successful inferences asks a different question from a service with fixed $G$. In that case require an unbounded number of successful episodes, each occurring at a finite time, and account for preservation between them.
 
-Let $B_t$ be stored energy at the start of slot $t$, $C$ capacity, $h_t$ incoming usable energy, $m_t$ mandatory cost, $j_t$ optional job cost and $u_t$ a binary decision. Harvest arrives before work. Overflow is lost.
+A claim about persistence beyond the end of spacetime would additionally require a physical account of succession across that boundary. EPF has no such account. The question remains open where the underlying physics is unspecified.
 
-$$
-A_t=\min(C,B_t+h_t)-m_t,\qquad B_{t+1}=A_t-u_t j_t.
-$$
+## 7. The next experiment
 
-If $A_t<R$, the station fails before discretionary work. The protected floor $R$ includes safe shutdown. Require $B_{t+1}\ge R$. Use consistent energy units per slot. The lumped model omits power peaks, thermal dynamics and leakage.
+Run a bounded laboratory study using a physical sensing station. Start two copies from matched initial conditions. Freeze the permitted inputs and record all dependencies before the trial. Remove human maintenance from the experiment while retaining external observation and an independent stop mechanism. An operator intervention ends the unaided run and is recorded as such.
 
-**Reserve proposition.** Assume nonnegative harvest, known nonnegative mandatory costs independent of job choices, and optional jobs that finish in one slot without creating future obligations. A causal policy that admits a job only if
+1. **Establish the baseline.** Measure familiar performance, adaptation to an unfamiliar mapping, energy per trial and the available reference instruments.
+2. **Change the substrate.** Replace an interface according to a predetermined disturbance schedule. Require correct predictions on fresh physical inputs. Record who or what performs every replacement. A researcher imposing a fault may not also repair it.
+3. **Degrade the reference.** Introduce a calibration discrepancy. Include cases that are genuinely unidentifiable. Score appropriate uncertainty separately from successful recovery.
+4. **Repeat after turnover.** Make the original calibration fixture unavailable. Measure which capabilities can be restored using the declared inventory. Count the loss of a required human service as a result.
+5. **Test a second skill.** Present a new prediction problem outside the wiring family. Check whether adaptation still works and whether earlier skills survived.
 
-$$
-A_t-j_t \ge R+\sum_{s=t+1}^{H-1}m_s
-$$
+Use the three comparisons in §3, matched observation and energy budgets, independent evaluation targets and predeclared thresholds. Report failed trials and unresolved states. Compare against an otherwise identical station provided with ordinary maintenance to estimate the work formerly supplied by people.
 
-finishes every trace on which any policy can maintain the floor for all $H$ slots.
+The central empirical conjecture is that a system evaluated for the renewal of both its physical components and its means of checking evidence will retain adaptive performance through more replacement cycles than a comparable system selected for uptime and data integrity alone. If the advantage disappears under equal resource budgets, the conjecture loses support in that environment.
 
-**Proof.** Before the first optional job the policy spends only mandatory energy. By monotonicity of the capped storage update, no other policy can have more stored energy on the same prefix. A failure on that prefix is unavoidable. After any admitted job the remaining balance covers every later mandatory cost even with no new supply. A skipped job preserves this inequality because the capped harvest step cannot decrease an already feasible stored balance. Each later admission checks it again. This proves the claim, including traces with no admissions.
+## 8. Conclusion
 
-The condition is sufficient and can leave capacity unused. If an update requires a later checkpoint, add that obligation before admission. If the update changes future loads unpredictably, the proof no longer applies. With one unit of mandatory cost per slot, a three-slot outage after a job requires three units above the floor. A longer outage can exhaust that margin.
+Return to the machine at 12:01. Its answer tells us what humanity left running. The more revealing moment comes later, when an instrument fails, the familiar explanation proves wrong and no one arrives to correct it.
 
-### 7.3 Exhaustive scheduling experiment
+Can the machine still discover something true about a world that has changed? Can a successor do so again after the instruments, methods and assumptions of its predecessor have themselves become unreliable?
 
-The [reference implementation](../examples/thermo_time.py) starts with 9 units, capacity 12 and floor 2. Each of 12 slots costs 1 for essential service and offers one optional job costing 3. Each harvest is 0 or 4. Enumerate every binary sequence once. The following are exact counts over this artificial set, with no inferred weather probabilities.
-
-| Policy | Admission after paying current costs | Completed traces / 4,096 | Jobs on all traces | Jobs on completed traces |
-|---|---|---:|---:|---:|
-| eager | Protect only the floor | 464 | 21,903 | 4,567 |
-| guard | Keep three extra units even at the end | 3,543 | 21,059 | 19,673 |
-| repeat | Project current harvest up to three slots ahead | 1,718 | 22,995 | 13,049 |
-| dark | Project zero harvest up to three slots ahead | 3,543 | 22,753 | 21,367 |
-| reserve | Cover all remaining mandatory work | 4,070 | 15,704 | 15,704 |
-| oracle | Know future supply and optimize by dynamic programming | 4,070 | 23,922 | 23,888 |
-
-Every policy protects the floor on admission. The two projections simulate mandatory work only through the shorter of three slots and the remaining horizon. The oracle maximizes completion first and then jobs, including jobs before unavoidable failure. It uses information unavailable online. The last column excludes work on failed traces. Comparing that column alone rewards different subsets of scenarios.
-
-**Where the forecast breaks.** Try the sequence (0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0). Both three-slot policies run a job in slot 1 and reach the floor after slot 4. In slot 5 they have 5 units after essential work. Repeating the latest harvest predicts enough supply to spend 3. The next harvest is zero and essential work drives storage to 1. The dark policy skips the job and finishes at 2.
-
-**What the comparison isolates.** The dark and fixed guards agree until fewer than three slots remain. Releasing the excess end reserve buys 1,694 additional jobs on completed traces. That advantage depends on a real end date. A continuously operating service cannot reset its reserve at each reporting boundary. The full reserve rule matches the oracle's feasible set but leaves 8,184 jobs on those traces undone relative to perfect information. This gap includes both conservatism and the value of foresight.
-
-## 8. What would falsify the engineering hypothesis?
-
-Run a paired field test on the station. Freeze the firmware, meter boundary, workload, forecast training interval and independent evaluation days. Replay each supply trace with identical initial charge and fault timing. Compare an independent fixed guard and periodic checkpointing with a scheduler that also reserves energy for pending receipts, recovery and shutdown. Include the computation cost of both controllers.
-
-Inject a power cut immediately after a remote commit, delay receipt lookup, and withdraw permission before restart. Record the first invariant violation, missed deadlines, metered energy, completed useful tasks and terminal charge. Match terminal charge or debit its replacement cost. Publish pairs, including failures. A single forbidden effect rejects that implementation. Among implementations meeting the same service contract, a gain that disappears after charging recovery and controller overhead gives no support for integration on that workload.
-
-Open questions include uncertain outage duration, correlated replica failures, ownership during long partitions and how to distinguish legitimate learning from behavioral drift. The two examples do not yet test the combined field hypothesis. The scheduling model treats recovery costs as known. The recovery model assumes energy is available.
-
-## 9. Conclusion
-
-A station that survives a blackout but repeats a maintenance order has preserved power and lost a commitment. A station that refuses every task can keep its battery full and still fail its purpose. EPF asks engineers to show which obligations crossed the interruption, what evidence survived and how much useful work remained possible. The most informative result is often the first trace on which those answers diverge.
+That is the unit of progress proposed here. Each demonstrated renewal extends the interval over which intelligence has continued to learn without its original caretakers. How far that interval can extend is the question the Entropic Persistence Framework leaves to experiment.
 
 ## References
 
-1. Bérut et al. (2012). [Experimental verification of Landauer's principle linking information and thermodynamics](https://doi.org/10.1038/nature10872). Nature 483, 187–189.
-2. Gomez et al. (2017). [The reversible residual network](https://proceedings.neurips.cc/paper_files/paper/2017/hash/f9be311e65d81a9ad8150a60844bb94c-Abstract.html). NeurIPS.
-3. Simon (1962). The architecture of complexity. Proceedings of the American Philosophical Society 106, 467–482.
-4. Ashby (1956). An Introduction to Cybernetics. Chapman & Hall.
-5. Chandy and Lamport (1985). [Distributed snapshots](https://lamport.azurewebsites.net/pubs/chandy.pdf). ACM Transactions on Computer Systems 3, 63–75.
-6. Shapiro et al. (2011). A comprehensive study of convergent and commutative replicated data types. INRIA RR-7506.
-7. Castro and Liskov (1999). [Practical Byzantine fault tolerance](https://www.usenix.org/conference/osdi-99/practical-byzantine-fault-tolerance). OSDI.
-8. Nakamoto (2008). [Bitcoin, a peer-to-peer electronic cash system](https://bitcoin.org/bitcoin.pdf).
-9. Kansal, Hsu, Zahedi and Srivastava (2007). [Power management in energy harvesting sensor networks](https://www.microsoft.com/en-us/research/publication/power-management-in-energy-harvesting-sensor-networks/). ACM Transactions on Embedded Computing Systems.
+1. Alberts et al. (2002). [Catalysis and the use of energy by cells](https://www.ncbi.nlm.nih.gov/books/NBK26838/). Molecular Biology of the Cell, 4th ed.
+2. Chollet (2019). [On the measure of intelligence](https://arxiv.org/abs/1911.01547). The present protocol borrows the distinction between skill and skill acquisition.
+3. Ellery. [Self-replicating machines, material and parts closure](https://www.nasa.gov/sites/default/files/atoms/files/space_portal_alex_ellery.pdf). Presentation hosted by NASA, slide 5.
+4. NASA Ames. [Engineering design standard ARC 8070.1](https://www.nasa.gov/wp-content/uploads/2017/03/std8070.1.pdf), §3.3.10.1.
+5. Dyson (1979). [Time without end](https://doi.org/10.1103/RevModPhys.51.447). Reviews of Modern Physics 51, 447.
+6. Freese and Kinney (2002). [The ultimate fate of life in an accelerating universe](https://arxiv.org/abs/astro-ph/0205279).
+7. Krauss and Starkman (2004). [Universal limits on computation](https://arxiv.org/abs/astro-ph/0404510).
+
+**Attribution.** The original thought experiment and EPF are by Juvenal Hernando Brenes Bobea. OpenAI ChatGPT assisted with this working revision, mathematical examples, code and tests. The linked DOI identifies the earlier edition. The laboratory study is proposed work.
