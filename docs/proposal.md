@@ -1,17 +1,27 @@
-# EPF revision notes
+# EPF improvement proposal · Measuring persistence through change
+
+**Scope** Working manuscript and reproducible finite examples. No release tag or new DOI.
 
 ## Motivation
 
-The motivating question is whether intelligence can keep learning after the human systems supporting it disappear. The previous service study asked what obligations should survive an interruption. Those questions require different evidence.
+An intact final state can conceal an interruption. A new machine can also appear to continue a service even if it learned everything independently. The paper needs separate evidence for continuous performance, recovery and the transfer of learned abilities.
 
-## Prior work and changes
+## Prior art
 
-- [Main manuscript](EPF.md) draws on biological energy balance, skill acquisition, engineering closure and cosmological limits. References appear in the paper.
-- [Engineering companion](engineering.md) retains the earlier derivation, scheduling results, crash model, governance discussion and cumulative EPF-0 through EPF-5 profile. Its Table 3 counterpart is §7.1. Generalization efficiency remains exploratory.
-- L0 and L1 now track depletion and replacement of maintenance equipment. L2 through L4 distinguish intact memory from fresh inference and the reliability of its evidence. L5 considers succession across changes of substrate.
+[Main manuscript](EPF.md), references 8–14. Space missions supply bounded examples of material collection and declining power. The measurement argument draws on infrastructure resilience, single-server queueing and binary coding bounds. The model combines these ideas for EPF. Its equations do not establish a new thermodynamic law.
 
-## Metrics and review
+## Proposed changes
 
-Measure time without human intervention, adaptive performance, retention, resource balance and interruption duration. Report unresolved dependencies. A service tier is insufficient evidence of continued adaptation. The transfer benchmark is an exact enumeration of a narrow model. The physical study remains a proposal.
+- Keep the six layers and examine each under terrestrial, interplanetary and interstellar conditions. Define an oasis relative to a system, environment, horizon and test.
+- L0–L1 measure installed capacity, losses, resource limits and verified restoration. L2–L3 add exact calibration minima. L4–L5 distinguish permitted gaps and demonstrated inheritance.
+- Compare the candidate successor with a replacement that lacks the inherited learning, using identical budgets. Record capability after transfer and after a fresh challenge.
 
-Review the mathematical claims, reproduce all three examples and challenge the assumed availability of references and tools before a physical trial. Reverting the revision restores the prior paper layout. No live system, archived document or DOI is changed.
+## Metrics and verification
+
+The Persistence Ratio and Functional Survival Margin are diagnostics for the corresponding functions at each cumulative EPF-0 through EPF-5 tier. Minimum viable complexity is a design comparison under specified constraints. None independently awards a tier or changes the acceptance criteria in the [engineering companion, §7.1](engineering.md#71-what-a-tier-means), the working counterpart of v2 Table 3.
+
+Run the [reproduction commands](../README.md#reproduce-the-experiments). Review the independent checks of the closed form, the four-day example and all published count rows. The next step is the instrumented laboratory trial in §7 of the paper. A physical result must include the condition and resource consumption of the repair service itself.
+
+## Rollback
+
+Reverting this proposal restores the preceding working revision. It leaves the earlier PDF, DOCX, DOI, all existing examples and the engineering companion unchanged.

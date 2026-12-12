@@ -8,13 +8,16 @@ Juvenal Hernando Brenes Bobea · Santo Domingo, Dominican Republic
 
 Suppose human activity ends tomorrow and every machine remains intact. The first question is how long those machines will run. The harder question is how long any of them can continue to learn when the world changes and nobody arrives to repair or recalibrate their instruments.
 
-The paper follows that question through six layers, from physical resources to the transfer of knowledge across generations of machines. It distinguishes the preservation of information from the ability to acquire new competence.
+The paper follows six layers across terrestrial, interplanetary and interstellar environments. It asks which capabilities survive a change of equipment, which can be restored and what a final inspection might miss.
+
+**A result from the finite model.** Eight failures in eight days can occur in 5,475 different daily patterns if no day has more than four. A ten-unit system with two repair slots per day regains the required capacity by the final check in every case. Yet 270 patterns interrupt service. The [persistence metrics](docs/EPF.md#61-persistence-ratio-and-functional-survival-margin) distinguish repair capacity from the lowest available performance. The [sizing proof](docs/EPF.md#63-minimum-viable-complexity) gives the minimum installed count for that disturbance set.
 
 ## Reproduce the experiments
 
 Use Python 3.9 or later from the repository root. The examples use only the standard library.
 
 ```sh
+python3 examples/persistence.py
 python3 examples/transfer.py
 python3 examples/thermo_time.py
 python3 examples/recovery.py
@@ -23,11 +26,12 @@ python3 -m unittest discover -s examples -v
 
 | Study | What is tested | Results |
 |---|---|---|
+| Restoration and capacity | Sixteen combinations of burst limits and repair capacity | [Counts](examples/persistence.csv) and [derivation](docs/EPF.md#62-an-interruption-hidden-by-the-average) |
 | Sensor transfer | Relearning a physical mapping after a change of interface | [Counts](examples/transfer.csv) and [interpretation](docs/EPF.md#5-experiment--intact-memory-changed-world) |
 | Energy scheduling | Six policies across 4,096 supply traces | [Counts](examples/results.csv) |
 | Crash recovery | Twenty combinations of interruption and policy changes | [Analysis](docs/engineering.md#61-a-crash-after-success) |
 
-These are finite models. The physical study in §7 of the working paper has yet to be run.
+The schedule counts measure coverage of a finite model. They do not assign probabilities to failures. The physical study in §7 of the working paper has yet to be run.
 
 ## Archived edition
 
