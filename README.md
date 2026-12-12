@@ -4,7 +4,7 @@
 
 Juvenal Hernando Brenes Bobea · Santo Domingo, Dominican Republic
 
-[Read the working paper](docs/EPF.md) · [Engineering companion](docs/engineering.md) · [Revision notes](docs/proposal.md) · [Discussion](https://github.com/jbrenes76/epf-whitepaper/discussions/1)
+[Read the PDF](docs/EPF-working-paper.pdf) · [Working manuscript](docs/EPF.md) · [Engineering companion](docs/engineering.md) · [Revision notes](docs/proposal.md) · [Discussion](https://github.com/jbrenes76/epf-whitepaper/discussions/1)
 
 Suppose human activity ends tomorrow and every machine remains intact. The first question is how long those machines will run. The harder question is how long any of them can continue to learn when the world changes and nobody arrives to repair or recalibrate their instruments.
 
