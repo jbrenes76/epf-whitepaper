@@ -1,0 +1,23 @@
+{
+  "title": "The Entropic Persistence Framework (EPF): What would it take for intelligence to persist beyond humanity?",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "creators": [
+    {
+      "name": "Juvenal Hernando Brenes Bobea",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "This white paper asks how long an artificial system could retain the capacity to learn if human maintenance ceased. It applies the six layers of EPF to terrestrial, interplanetary and interstellar environments. A sensor experiment distinguishes intact memory from the ability to learn after an interface change. A restoration model shows how service can fail despite ample aggregate repair capacity. The archive includes the paper, an engineering companion, Python examples, tests and results. The findings apply to finite models. Physical validation remains open.",
+  "license": "cc-by-4.0",
+  "version": "v3.0.0",
+  "language": "eng",
+  "keywords": [
+    "artificial intelligence",
+    "resilience",
+    "thermodynamics of computation",
+    "reliability",
+    "complexity"
+  ],
+  "access_right": "open"
+}

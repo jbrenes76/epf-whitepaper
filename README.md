@@ -2,9 +2,9 @@
 
 **What would it take for intelligence to persist beyond humanity?**
 
-Juvenal Hernando Brenes Bobea · Santo Domingo, Dominican Republic
+Juvenal Hernando Brenes Bobea · Santo Domingo, Dominican Republic · v3.0.0 · 12 December 2026
 
-[Read the PDF](docs/EPF-working-paper.pdf) · [Working manuscript](docs/EPF.md) · [Engineering companion](docs/engineering.md) · [Revision notes](docs/proposal.md) · [Discussion](https://github.com/jbrenes76/epf-whitepaper/discussions/1)
+[Read the v3.0.0 PDF](docs/EPF-Whitepaper-v3.0.0.pdf) · [Manuscript](docs/EPF.md) · [Engineering companion](docs/engineering.md) · [Revision notes](docs/proposal.md) · [Discussion](https://github.com/jbrenes76/epf-whitepaper/discussions/1)
 
 Suppose human activity ends tomorrow and every machine remains intact. The first question is how long those machines will run. The harder question is how long any of them can continue to learn when the world changes and nobody arrives to repair or recalibrate their instruments.
 
@@ -31,13 +31,14 @@ python3 -m unittest discover -s examples -v
 | Energy scheduling | Six policies across 4,096 supply traces | [Counts](examples/results.csv) |
 | Crash recovery | Twenty combinations of interruption and policy changes | [Analysis](docs/engineering.md#61-a-crash-after-success) |
 
-The schedule counts measure coverage of a finite model. They do not assign probabilities to failures. The physical study in §7 of the working paper has yet to be run.
+The schedule counts measure coverage of a finite model. They do not assign probabilities to failures. The physical study in §7 of the paper has yet to be run.
 
-## Archived edition
+## Repository files
 
 - `EPF_whitepaper.pdf` — earlier edition
 - `EPF_whitepaper.docx` — source of the earlier edition
-- `CITATION.cff` — how to cite this work
+- `CITATION.cff` — preferred citation for the paper
+- `.zenodo.json` — publication metadata for the Zenodo archive
 - `LICENSE-TEXT` — license for the paper (CC BY 4.0)
 - `LICENSE-CODE` — license for any code/examples (MIT)
 - `CONTRIBUTING.md` — how to propose changes (issues, PRs, EIP-style proposals)
@@ -46,12 +47,8 @@ The schedule counts measure coverage of a finite model. They do not assign proba
 
 ## Cite this work
 
-If you reference or build on this work, please cite:
+Brenes Bobea, J. H. (2026). *The Entropic Persistence Framework (EPF): What would it take for intelligence to persist beyond humanity?* (v3.0.0). [GitHub release](https://github.com/jbrenes76/epf-whitepaper/releases/tag/v3.0.0).
 
-Brenes Bobea, J. H. (2025). _The Entropic Persistence Framework (EPF): A Layered Reference Architecture for Entropy-Resistant Autonomous Systems_. v2.0.0. https://doi.org/10.5281/zenodo.20617348
+The [previous edition, v2.0.1](https://doi.org/10.5281/zenodo.20617348), was archived on 9 June 2026.
 
-A machine-readable citation is in `CITATION.cff`.
-
-The DOI and release files refer to the earlier publication. Cite a specific Git commit when referring to the working revision.
-
-_AI‑assistance disclosure:_ v1.0 drafting/editing support by GPT-5 and Google Gemini Thinking. v2.0 drafting and structural revision support by Claude Sonnet (Anthropic). OpenAI ChatGPT assisted with the working manuscript, examples and tests. All claims, intellectual direction, and final editorial decisions are the sole responsibility of the human author.
+_AI‑assistance disclosure:_ v1.0 drafting/editing support by GPT-5 and Google Gemini Thinking. v2.0 drafting and structural revision support by Claude Sonnet (Anthropic). OpenAI ChatGPT assisted with the v3.0.0 manuscript, examples and tests. All claims, intellectual direction, and final editorial decisions are the sole responsibility of the human author.
