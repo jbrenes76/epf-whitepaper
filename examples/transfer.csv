@@ -1,0 +1,7 @@
+design,lost_rows,trials,frozen_pass,inferred_pass,abstained,control_pass
+repeat,0,40320,1,40320,0,1
+repeat,1,161280,4,80640,80640,2
+repeat,2,241920,6,0,241920,0
+parity,0,40320,1,40320,0,1
+parity,1,161280,4,161280,0,4
+parity,2,241920,6,0,241920,0

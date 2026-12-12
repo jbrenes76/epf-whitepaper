@@ -1,36 +1,38 @@
 # The Entropic Persistence Framework (EPF)
 
-### A Layered Reference Architecture for Entropy-Resistant Autonomous Systems
+**What would it take for intelligence to persist beyond humanity?**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20617348.svg)](https://doi.org/10.5281/zenodo.20617348)
+Juvenal Hernando Brenes Bobea · Santo Domingo, Dominican Republic
 
-**Author:** Juvenal Hernando Brenes Bobea
-**Email:** juvenal.brenes@gmail.com
-**Version:** v2.0.0
-**Date:** 2025-06-08
+[Read the working paper](docs/EPF.md) · [Engineering companion](docs/engineering.md) · [Revision notes](docs/proposal.md) · [Discussion](https://github.com/jbrenes76/epf-whitepaper/discussions/1)
 
-This repository hosts the white paper and materials for the **Entropic Persistence Framework (EPF)** — a six-layer reference architecture for designing and evaluating entropy-resistant autonomous systems — specified with formal metrics, a tiered compliance protocol, and engineering mechanisms per layer.
+Suppose human activity ends tomorrow and every machine remains intact. The first question is how long those machines will run. The harder question is how long any of them can continue to learn when the world changes and nobody arrives to repair or recalibrate their instruments.
 
-👉 **Join the technical feedback thread:** [#1](https://github.com/jbrenes76/epf-whitepaper/discussions/1)
+The paper follows that question through six layers, from physical resources to the transfer of knowledge across generations of machines. It distinguishes the preservation of information from the ability to acquire new competence.
 
-## Proposed revision for review
+## Reproduce the experiments
 
-[Read the revised whitepaper](docs/EPF.md) · [Review the proposal](docs/proposal.md) · [Inspect the results](examples/results.csv)
-
-What should an agent do when it remembers sending a request but loses the receipt? The draft follows one station through an outage, defines an evidence standard for each layer and evaluates two small models. The PDF, DOCX and citation below describe the prior release.
-
-Reproduce from the repository root using Python 3.9+ with no third-party packages.
+Use Python 3.9 or later from the repository root. The examples use only the standard library.
 
 ```sh
+python3 examples/transfer.py
 python3 examples/thermo_time.py
 python3 examples/recovery.py
 python3 -m unittest discover -s examples -v
 ```
 
-## Files
+| Study | What is tested | Results |
+|---|---|---|
+| Sensor transfer | Relearning a physical mapping after a change of interface | [Counts](examples/transfer.csv) and [interpretation](docs/EPF.md#5-experiment--intact-memory-changed-world) |
+| Energy scheduling | Six policies across 4,096 supply traces | [Counts](examples/results.csv) |
+| Crash recovery | Twenty combinations of interruption and policy changes | [Analysis](docs/engineering.md#61-a-crash-after-success) |
 
-- `EPF_whitepaper.pdf` — publication-ready PDF
-- `EPF_whitepaper.docx` — source document
+These are finite models. The physical study in §7 of the working paper has yet to be run.
+
+## Archived edition
+
+- `EPF_whitepaper.pdf` — earlier edition
+- `EPF_whitepaper.docx` — source of the earlier edition
 - `CITATION.cff` — how to cite this work
 - `LICENSE-TEXT` — license for the paper (CC BY 4.0)
 - `LICENSE-CODE` — license for any code/examples (MIT)
@@ -46,20 +48,6 @@ Brenes Bobea, J. H. (2025). _The Entropic Persistence Framework (EPF): A Layered
 
 A machine-readable citation is in `CITATION.cff`.
 
-## Summary
+The DOI and release files refer to the earlier publication. Cite a specific Git commit when referring to the working revision.
 
-EPF treats persistence as an applied fight against entropy, layered from **L0** (energy, hardware, reliability) up to **L5** (governance, merge/split, evolution). Each layer is specified with engineering responsibilities, composable mechanisms, and measurable metrics.
-
-v2.0 adds: a formal evaluation protocol defining **EPF-k compliance tiers**; **thermo-time scheduling** (co-aligning cognitive operations with energy availability); a **consensus decision table** distinguishing CRDT, PBFT, and Nakamoto by state type and trust topology; **generalization efficiency (GE)** as a formally defined L2 metric; **formal speciation gates**; and a Limitations and Open Problems section.
-
-## Feedback & discussion
-
-Open a **GitHub Discussion** or **Issue** with concrete critique, references, or experiments. Please prefer primary/peer-reviewed sources when challenging claims.
-
-## Reproducibility / Artifacts
-
-White paper PDF and DOCX are included. Diagrams and code examples (if any) will live under `docs/` and `examples/` in future releases.
-
----
-
-_AI‑assistance disclosure:_ v1.0 drafting/editing support by GPT-5 and Google Gemini Thinking. v2.0 drafting and structural revision support by Claude Sonnet (Anthropic). All claims, intellectual direction, and final editorial decisions are the sole responsibility of the human author.
+_AI‑assistance disclosure:_ v1.0 drafting/editing support by GPT-5 and Google Gemini Thinking. v2.0 drafting and structural revision support by Claude Sonnet (Anthropic). OpenAI ChatGPT assisted with the working manuscript, examples and tests. All claims, intellectual direction, and final editorial decisions are the sole responsibility of the human author.
