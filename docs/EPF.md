@@ -3,7 +3,7 @@
 ## What would it take for intelligence to persist beyond humanity?
 
 **Juvenal Hernando Brenes Bobea** · Santo Domingo, Dominican Republic  
-Working manuscript · 12 December 2026 · [Engineering companion](engineering.md) · [Earlier edition](https://doi.org/10.5281/zenodo.20617348)
+Version 3.0.0 · 12 December 2026 · [Engineering companion](engineering.md) · [Earlier edition](https://doi.org/10.5281/zenodo.20617348)
 
 ### Abstract
 
@@ -355,4 +355,4 @@ A final inspection can show ten working units and miss the day a required functi
 13. Bruneau et al. (2003). [A framework to quantitatively assess and enhance the seismic resilience of communities](https://doi.org/10.1193/1.1623497). Earthquake Spectra 19, 733–752.
 14. Lindley (1952). [The theory of queues with a single server](https://doi.org/10.1017/S0305004100027638). Mathematical Proceedings of the Cambridge Philosophical Society 48, 277–289.
 
-**Attribution.** The original thought experiment and EPF are by Juvenal Hernando Brenes Bobea. OpenAI ChatGPT assisted with this working revision, mathematical examples, code and tests. The linked DOI identifies the earlier edition. The laboratory study is proposed work.
+**Attribution.** The original thought experiment and EPF are by Juvenal Hernando Brenes Bobea. OpenAI ChatGPT assisted with this revision, mathematical examples, code and tests. The linked DOI identifies the earlier edition. The laboratory study is proposed work.

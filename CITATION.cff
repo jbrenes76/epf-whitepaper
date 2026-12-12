@@ -1,14 +1,23 @@
 cff-version: 1.2.0
-message: If you use this work, please cite it as below.
-title: 'The Entropic Persistence Framework (EPF): A Foundational Blueprint for Post-Human Intelligence'
-version: 'v2.0.0'
+message: "Please cite the EPF white paper using the preferred citation below."
+title: "The Entropic Persistence Framework (EPF): What would it take for intelligence to persist beyond humanity?"
+version: "v3.0.0"
 authors:
-  - family-names: 'Brenes Bobea'
-    given-names: 'Juvenal Hernando'
-    email: 'juvenal.brenes@gmail.com'
-    affiliation: 'Independent Researcher'
-date-released: '2026-06-09'
-type: 'report'
-repository-code: 'https://github.com/jbrenes76/epf-whitepaper'
-doi: 10.5281/zenodo.20617348
-license: 'CC-BY-4.0'
+  - family-names: "Brenes Bobea"
+    given-names: "Juvenal Hernando"
+    email: "juvenal.brenes@gmail.com"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/jbrenes76/epf-whitepaper"
+date-released: "2026-12-12"
+license: MIT
+preferred-citation:
+  type: report
+  title: "The Entropic Persistence Framework (EPF): What would it take for intelligence to persist beyond humanity?"
+  authors:
+    - family-names: "Brenes Bobea"
+      given-names: "Juvenal Hernando"
+  version: "v3.0.0"
+  year: 2026
+  date-published: "2026-12-12"
+  url: "https://github.com/jbrenes76/epf-whitepaper/releases/tag/v3.0.0"
+  license: CC-BY-4.0

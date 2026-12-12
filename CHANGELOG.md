@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.0.0 — 2026-12-12
+
+- Apply six layers to terrestrial, interplanetary and interstellar environments.
+- Define the Persistence Ratio and Functional Survival Margin and derive minimum installed capacity under bounded shocks.
+- Add reproducible sensor, restoration, energy and recovery studies. Distinguish model results from the proposed physical study.
+- Include the [17-page white paper](docs/EPF-Whitepaper-v3.0.0.pdf), [source](docs/EPF.md) and [engineering companion](docs/engineering.md).
+- Synchronize the preferred citation and Zenodo publication metadata.
+
+## v2.0.1 — 2026-06-09
+
+- [Published the second edition](https://github.com/jbrenes76/epf-whitepaper/releases/tag/v2.0.1) with metadata and date corrections. [Zenodo archive](https://doi.org/10.5281/zenodo.20617348).
+
 ## v2.0.0 — 2026-06-09
 
 ### Added
