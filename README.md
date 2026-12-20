@@ -33,6 +33,10 @@ python3 -m unittest discover -s examples -v
 
 The schedule counts measure coverage of a finite model. They do not assign probabilities to failures. The physical study in §7 of the paper has yet to be run.
 
+## External case study
+
+[Call4Agents: recovering a payment after permission is revoked](docs/cases/call4agents-revocation.md). The maintainer tested an EPF §6.1 follow-up, then merged a fix that records an already-completed simulated payment without authorizing another. This is evidence for one recovery case, not a validation of EPF as a whole.
+
 ## Repository files
 
 - `EPF_whitepaper.pdf` — earlier edition

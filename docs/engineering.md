@@ -135,6 +135,8 @@ Columns can overlap. Four duplicates arise at exactly one crash position under a
 
 This is an executable case analysis. It assumes one crash, one client, no authorization race and a reliable receipt lookup. If lookup is inconclusive and the sink cannot deduplicate, hold the request and escalate. In production, bind the key to the payload and principal, enforce authorization at commit and test expiry, concurrent retries and outages. A held request can still miss its service deadline.
 
+**External follow-up (20 December 2026):** [Call4Agents tested revocation during downtime](cases/call4agents-revocation.md), separately from the finite model above.
+
 ## 7. Evaluation protocol
 
 ### 7.1 What a tier means
