@@ -137,6 +137,8 @@ This is an executable case analysis. It assumes one crash, one client, no author
 
 **External follow-up (20 December 2026):** [Call4Agents tested revocation during downtime](cases/call4agents-revocation.md), separately from the finite model above.
 
+**External follow-up (31 December 2026):** [Call4Agents and Agent Link tested changed intent after a lost receipt](cases/intent-authority-recovery.md). The reported outcomes reinforce the need to distinguish effect deduplication from correct attribution and to retain conflicting requests as separate evidence. They do not establish a tier or change the assumptions of the finite model.
+
 ## 7. Evaluation protocol
 
 ### 7.1 What a tier means

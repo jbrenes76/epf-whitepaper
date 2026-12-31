@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- External case study on the preservation of intent, authority and receipt attribution after crash recovery, including reported counterexamples and limits (31 December 2026).
+- Pull request template with Added, Changed, Removed and Validation sections.
+
+### Changed
+
+- Cross-reference the new case from the README and engineering companion without revising the v3.0.0 manuscript or archived PDF.
+
+### Removed
+
+- None.
+
 ## v3.0.0 — 2026-12-12
 
 - Apply six layers to terrestrial, interplanetary and interstellar environments.
