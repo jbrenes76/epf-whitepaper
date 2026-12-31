@@ -33,9 +33,12 @@ python3 -m unittest discover -s examples -v
 
 The schedule counts measure coverage of a finite model. They do not assign probabilities to failures. The physical study in §7 of the paper has yet to be run.
 
-## External case study
+## External case studies
 
-[Call4Agents: recovering a payment after permission is revoked](docs/cases/call4agents-revocation.md). The maintainer tested an EPF §6.1 follow-up, then merged a fix that records an already-completed simulated payment without authorizing another. This is evidence for one recovery case, not a validation of EPF as a whole.
+- **20 December 2026:** [Call4Agents: recovering a payment after permission is revoked](docs/cases/call4agents-revocation.md). The maintainer tested an EPF engineering §6.1 follow-up, then merged a fix that records an already-completed simulated payment without authorizing another.
+- **31 December 2026:** [Preserving intent and authority after a crash](docs/cases/intent-authority-recovery.md). Call4Agents and Agent Link tested whether a genuine receipt can be attributed to the correct original intent when the request changes. The benchmarks identify two failure modes and the value of retaining a separate record of conflicts. Call4Agents [PR #77](https://github.com/salahmakboul/call4agents/pull/77) was open at the time of this entry.
+
+These external synthetic experiments address specific recovery assumptions. They do not validate EPF as a whole, establish a compliance tier, or demonstrate production safety.
 
 ## Repository files
 
